@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getKurzBySlug, getKurzy } from "@/lib/kurzy";
+import { getKurzBySlug, getKurzySlugs } from "@/lib/kurzy";
 import { CourseRegistrationForm } from "@/components/CourseRegistrationForm";
 import { Logo } from "@/components/Logo";
 
 export async function generateStaticParams() {
-  const kurzy = await getKurzy();
-  return kurzy.map((k) => ({ slug: k.slug }));
+  const slugy = await getKurzySlugs();
+  return slugy.map((slug) => ({ slug }));
 }
 
 export default async function PrihlaskaPage({

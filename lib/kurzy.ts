@@ -1,4 +1,4 @@
-import { createClient as createServerSupabase } from "./supabase/server";
+import { createClient as createServerSupabase, createStaticClient } from "./supabase/server";
 import { hasSupabaseEnv } from "./supabase/env";
 import { Kurz } from "./types";
 import { getSeedKurzBySlug, seedKurzy } from "./seed-kurzy";
@@ -42,6 +42,19 @@ export async function getKurzy(): Promise<Kurz[]> {
 
   if (error || !data) return seedKurzy;
   return data.map(rowToKurz);
+}
+
+// Pro generateStaticParams — běží při buildu bez HTTP requestu, takže nesmí
+// jít přes cookie-based klienta z getKurzy().
+export async function getKurzySlugs(): Promise<string[]> {
+  if (!hasSupabaseEnv()) return seedKurzy.map((k) => k.slug);
+
+  const supabase = createStaticClient();
+  if (!supabase) return seedKurzy.map((k) => k.slug);
+
+  const { data, error } = await supabase.from("kurzy").select("slug");
+  if (error || !data) return seedKurzy.map((k) => k.slug);
+  return data.map((row) => String(row.slug));
 }
 
 export async function getKurzBySlug(slug: string): Promise<Kurz | undefined> {

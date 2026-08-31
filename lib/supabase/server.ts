@@ -30,6 +30,17 @@ export async function createClient() {
   );
 }
 
+// Bez cookies — pro kontexty bez HTTP requestu (generateStaticParams při buildu).
+export function createStaticClient() {
+  if (!hasSupabaseEnv()) return null;
+
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  );
+}
+
 export function createServiceRoleClient() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return null;

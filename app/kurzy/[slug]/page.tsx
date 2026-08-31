@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { getKurzBySlug, getKurzy } from "@/lib/kurzy";
+import { getKurzBySlug, getKurzySlugs } from "@/lib/kurzy";
 import { jeObsazeny, volnaMista } from "@/lib/types";
 
 export async function generateStaticParams() {
-  const kurzy = await getKurzy();
-  return kurzy.map((k) => ({ slug: k.slug }));
+  const slugy = await getKurzySlugs();
+  return slugy.map((slug) => ({ slug }));
 }
 
 export default async function KurzDetailPage({
